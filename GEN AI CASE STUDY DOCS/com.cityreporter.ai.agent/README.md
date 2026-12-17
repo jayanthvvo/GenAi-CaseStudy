@@ -1,0 +1,11 @@
+# Package: `com.cityreporter.ai.agent`
+
+Core LangGraph4j ReAct agent loop and goal-locking infrastructure shared across Citizen (`CivicLangGraphOrchestrator`), Field Staff (`StaffAgentService`), and Admin (`AdminAgentService`) copilots.
+
+## Classes
+* [`LangGraphReactEngine.java`](file:///c:/Users/jayantv/OneDrive%20-%20Capgemini/Desktop/GEN%20AI%20Casestudy/cityreporter-ai-service/src/main/java/com/cityreporter/ai/agent/LangGraphReactEngine.java): Builds the compiled 2-node LangGraph4j `StateGraph<ReactLoopState>` (`agent_reason` <-> `tool_executor`, max 10 tool cycles per turn). Enforces the programmatic `GOAL_NOT_SET` gate before invoking any non-exempt domain tool, tracks `prompt_tokens`/`completion_tokens`/`total_tokens`, collects RAG citations, and avoids rolling back already-executed tool mutations on mid-turn LLM errors.
+* [`AgentTool.java`](file:///c:/Users/jayantv/OneDrive%20-%20Capgemini/Desktop/GEN%20AI%20Casestudy/cityreporter-ai-service/src/main/java/com/cityreporter/ai/agent/AgentTool.java): OpenAI function-calling tool schema wrapper plus shared goal lifecycle tools (`set_active_goal`, `mark_goal_achieved`, `cancel_active_goal`).
+* [`AgentSessionContext.java`](file:///c:/Users/jayantv/OneDrive%20-%20Capgemini/Desktop/GEN%20AI%20Casestudy/cityreporter-ai-service/src/main/java/com/cityreporter/ai/agent/AgentSessionContext.java): Per-session OpenAI multi-turn message history (bounded to 36 entries), `activeGoal`, `GoalStatus`, `ownerUserId`, and `cleared` invalidation flag.
+* [`AgentSessionRegistry.java`](file:///c:/Users/jayantv/OneDrive%20-%20Capgemini/Desktop/GEN%20AI%20Casestudy/cityreporter-ai-service/src/main/java/com/cityreporter/ai/agent/AgentSessionRegistry.java): Synchronized LRU-bounded session map (`MAX_SESSIONS = 500`) preventing heap leaks and synchronized teardown races on `clear(sessionId)`.
+* [`GoalStatus.java`](file:///c:/Users/jayantv/OneDrive%20-%20Capgemini/Desktop/GEN%20AI%20Casestudy/cityreporter-ai-service/src/main/java/com/cityreporter/ai/agent/GoalStatus.java): `NONE`, `IN_PROGRESS`, `ACHIEVED`.
+* [`ReactLoopState.java`](file:///c:/Users/jayantv/OneDrive%20-%20Capgemini/Desktop/GEN%20AI%20Casestudy/cityreporter-ai-service/src/main/java/com/cityreporter/ai/agent/ReactLoopState.java): Minimal `AgentState` backing the LangGraph4j ReAct execution loop.

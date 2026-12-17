@@ -1,0 +1,35 @@
+# Eclipse workspace & IDE metadata
+.metadata/
+.sonarlint/
+.settings/
+.sts4-cache/
+.apt_generated/
+.factorypath
+.springBeans
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Java / Maven / Gradle build outputs
+target/
+build/
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Runtime uploads, vector cache & logs
+uploads/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
